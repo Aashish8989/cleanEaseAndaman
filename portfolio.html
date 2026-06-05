@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanEase Andaman — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0a4a6e;
+    --ocean-light: #1a7aae;
+    --sand: #f5ede0;
+    --sand-dark: #e8d5b8;
+    --coral: #e05c3a;
+    --coral-light: #f07c5a;
+    --white: #fdfaf6;
+    --ink: #0d1f2d;
+    --muted: #5a7a8a;
+    --green: #2d7a5e;
+    --amber: #c97c1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(253,250,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(10,74,110,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--ocean);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--coral); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 14px; font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ocean); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(135deg, var(--sand) 0%, var(--white) 60%, rgba(26,122,174,0.08) 100%);
+  }
+
+  .hero-pattern {
+    position: absolute; top: 0; right: 0; width: 55%; height: 100%;
+    background:
+      radial-gradient(circle at 70% 30%, rgba(10,74,110,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(224,92,58,0.1) 0%, transparent 40%);
+    z-index: 0;
+  }
+
+  /* Wave decoration */
+  .hero-wave {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(10,74,110,0.08); border: 1px solid rgba(10,74,110,0.15);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; color: var(--ocean);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--coral); border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.7} }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--ocean); margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--coral); }
+
+  .hero-desc {
+    font-size: 17px; line-height: 1.7; color: var(--muted);
+    max-width: 460px; margin-bottom: 40px;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    padding: 14px 32px; background: var(--ocean); color: #fff;
+    border: none; border-radius: 8px; font-size: 15px; font-weight: 500;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all 0.25s; letter-spacing: 0.2px;
+  }
+  .btn-primary:hover { background: var(--ocean-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,74,110,0.25); }
+  .btn-outline {
+    padding: 14px 32px; background: transparent; color: var(--ocean);
+    border: 1.5px solid var(--ocean); border-radius: 8px; font-size: 15px; font-weight: 500;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { background: var(--ocean); color: #fff; transform: translateY(-2px); }
+
+  /* Hero visual side */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+  }
+
+  .hero-card-stack {
+    position: relative; width: 340px; height: 420px;
+  }
+
+  .hcard {
+    position: absolute; border-radius: 20px;
+    padding: 28px; font-size: 13px;
+    box-shadow: 0 20px 60px rgba(10,74,110,0.15);
+    transition: transform 0.4s ease;
+  }
+  .hcard:hover { transform: translateY(-6px) !important; }
+  .hcard-1 {
+    top: 0; left: 20px; width: 300px;
+    background: var(--ocean); color: #fff;
+    transform: rotate(-3deg);
+  }
+  .hcard-2 {
+    top: 60px; left: 0; width: 320px;
+    background: #fff; color: var(--ink);
+    transform: rotate(1deg);
+    border: 1px solid var(--sand-dark);
+  }
+  .hcard-3 {
+    top: 200px; left: 30px; width: 290px;
+    background: var(--sand); color: var(--ink);
+    transform: rotate(-1.5deg);
+  }
+  .hcard-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 1.2px;
+    text-transform: uppercase; opacity: 0.6; margin-bottom: 10px;
+  }
+  .hcard-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.2;
+  }
+  .hcard-1 .hcard-title { color: #fff; }
+  .hcard-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .hcard-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .hcard-2 .hcard-avatar { background: var(--sand); }
+  .status-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; }
+  .stars { color: var(--amber); font-size: 13px; }
+  .service-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 500;
+    background: rgba(10,74,110,0.1); color: var(--ocean);
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    background: var(--ocean); color: #fff;
+    padding: 40px 48px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 900; color: var(--sand);
+    line-height: 1;
+  }
+  .stat-label { font-size: 13px; opacity: 0.7; margin-top: 6px; font-weight: 300; }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 100px 48px; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--coral);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900; color: var(--ocean);
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--muted); line-height: 1.7;
+    max-width: 560px; font-weight: 300; margin-bottom: 56px;
+  }
+
+  /* ===== SERVICES ===== */
+  #services { background: var(--sand); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--white); border-radius: 16px;
+    padding: 32px; border: 1px solid var(--sand-dark);
+    transition: all 0.3s;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--ocean); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(10,74,110,0.12); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .svc-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(10,74,110,0.08); display: flex; align-items: center;
+    justify-content: center; font-size: 24px; margin-bottom: 20px;
+  }
+  .svc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: var(--ocean); margin-bottom: 10px;
+  }
+  .svc-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+  .svc-price {
+    font-size: 13px; font-weight: 500; color: var(--green);
+    padding: 4px 10px; background: rgba(45,122,94,0.1);
+    border-radius: 999px; display: inline-block;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  #how {
+    background: var(--white);
+    position: relative;
+  }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative;
+  }
+  .steps::before {
+    content: ''; position: absolute; top: 40px; left: 12.5%; right: 12.5%;
+    height: 1.5px; background: linear-gradient(90deg, var(--ocean), var(--coral));
+    z-index: 0;
+  }
+  .step {
+    text-align: center; padding: 0 16px; position: relative; z-index: 1;
+  }
+  .step-num {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--ocean); color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px; border: 4px solid var(--white);
+    box-shadow: 0 4px 20px rgba(10,74,110,0.2);
+  }
+  .step:nth-child(2) .step-num { background: var(--ocean-light); }
+  .step:nth-child(3) .step-num { background: var(--coral-light); }
+  .step:nth-child(4) .step-num { background: var(--coral); }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ocean); margin-bottom: 10px; }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== WORKER TRUST ===== */
+  #workers { background: var(--ocean); color: #fff; }
+  #workers .section-title { color: var(--sand); }
+  #workers .section-desc { color: rgba(255,255,255,0.65); }
+  #workers .section-tag { color: var(--sand-dark); }
+
+  .trust-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .trust-card {
+    background: rgba(255,255,255,0.07); border-radius: 16px;
+    padding: 32px; border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s;
+  }
+  .trust-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .trust-icon { font-size: 32px; margin-bottom: 18px; }
+  .trust-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .trust-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* ===== TECH PARK ===== */
+  #techpark {
+    background: var(--sand);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    padding: 100px 48px;
+  }
+
+  .techpark-visual {
+    background: var(--ocean); border-radius: 24px;
+    padding: 48px; position: relative; overflow: hidden;
+    min-height: 420px; display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .tp-bg-circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .tp-bg-circle-1 { width: 300px; height: 300px; top: -100px; right: -80px; }
+  .tp-bg-circle-2 { width: 200px; height: 200px; bottom: 40px; right: 60px; }
+  .tp-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sand-dark); margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .tp-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 900; color: #fff;
+    line-height: 1.1; position: relative; z-index: 1;
+  }
+  .tp-heading em { color: var(--sand); font-style: italic; }
+  .tp-stat-row {
+    display: flex; gap: 32px; margin-top: 32px; position: relative; z-index: 1;
+  }
+  .tp-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 900; color: var(--sand);
+  }
+  .tp-stat-lbl { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  .techpark-text .section-tag { color: var(--coral); }
+  .techpark-features { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .techpark-features li {
+    display: flex; gap: 14px; align-items: flex-start;
+    font-size: 15px; color: var(--muted); line-height: 1.5;
+  }
+  .feat-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--coral); flex-shrink: 0; margin-top: 6px;
+  }
+
+  /* ===== ROADMAP ===== */
+  #roadmap { background: var(--white); }
+
+  .roadmap-track {
+    position: relative; padding-left: 40px;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .roadmap-track::before {
+    content: ''; position: absolute; left: 12px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, var(--ocean) 0%, var(--coral) 100%);
+  }
+
+  .roadmap-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 32px; padding: 32px 0;
+    border-bottom: 1px solid rgba(10,74,110,0.06);
+    position: relative;
+  }
+  .roadmap-item::before {
+    content: ''; position: absolute; left: -34px; top: 38px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--ocean); border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--ocean);
+  }
+  .roadmap-item.active::before { background: var(--coral); box-shadow: 0 0 0 2px var(--coral); }
+
+  .roadmap-phase {
+    font-size: 12px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .roadmap-phase strong {
+    display: block; font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: var(--ocean);
+    letter-spacing: 0; margin-top: 4px;
+  }
+  .roadmap-item.active .roadmap-phase strong { color: var(--coral); }
+  .roadmap-desc { font-size: 15px; color: var(--muted); line-height: 1.7; padding-top: 2px; }
+  .roadmap-badge {
+    display: inline-block; margin-top: 10px;
+    padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 500;
+    background: rgba(10,74,110,0.1); color: var(--ocean);
+  }
+  .roadmap-item.active .roadmap-badge { background: rgba(224,92,58,0.12); color: var(--coral); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    padding: 60px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900; color: #fff;
+  }
+  .footer-logo span { color: var(--coral); }
+  .footer-tagline { font-size: 13px; margin-top: 6px; }
+  .footer-right { text-align: right; font-size: 13px; line-height: 1.8; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); padding: 40px 24px; }
+    section { padding: 80px 24px; }
+    .services-grid, .trust-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    #techpark { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+    .roadmap-item { grid-template-columns: 1fr; gap: 8px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Clean<span>Ease</span> Andaman</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#workers">Our staff</a></li>
+    <li><a href="#techpark">Tech park</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🏝️ Port Blair, Andaman &amp; Nicobar</div>
+    <h1>Home services,<br><em>reimagined</em><br>for the islands.</h1>
+    <p class="hero-desc">Trusted, trained, and uniformed professionals for cleaning, repairs, and maintenance — booked in minutes, backed by tech, built for Andaman.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore services</a>
+      <a href="#roadmap" class="btn-outline">See our roadmap</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hcard hcard-1">
+        <div class="hcard-label">Active booking</div>
+        <div class="hcard-title">AC Service & Cleaning</div>
+        <div class="hcard-row">
+          <div class="hcard-avatar">👷</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:#fff">Rajan Kumar</div>
+            <div style="font-size:11px;opacity:0.6">Verified • ID confirmed</div>
+          </div>
+          <div class="status-dot" style="margin-left:auto"></div>
+        </div>
+      </div>
+      <div class="hcard hcard-2">
+        <div class="hcard-label">Customer review</div>
+        <div class="hcard-title" style="font-size:17px">Excellent work, very professional!</div>
+        <div class="stars">★★★★★</div>
+        <div style="font-size:12px;color:#5a7a8a;margin-top:8px">Priya S. — Port Blair</div>
+      </div>
+      <div class="hcard hcard-3">
+        <div class="hcard-label">Services available</div>
+        <div class="service-pills">
+          <span class="pill">🧹 Cleaning</span>
+          <span class="pill">❄️ AC</span>
+          <span class="pill">🔧 Plumbing</span>
+          <span class="pill">⚡ Electrical</span>
+          <span class="pill">📺 TV repair</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Services offered</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Staff verified & uniformed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">Port<br style="display:none"> Blair</div>
+    <div class="stat-label">Launching here first</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1st</div>
+    <div class="stat-label">Tech park in Andaman</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What we offer</div>
+  <h2 class="section-title">Everything your home needs,<br>one app.</h2>
+  <p class="section-desc">From daily cleaning to complex appliance repairs — we send the right person after understanding your issue first.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-icon">🧹</div>
+      <div class="svc-name">House Cleaning</div>
+      <p class="svc-desc">Daily, weekly, or deep cleaning by trained domestic staff in proper uniform. Transparent pricing by room and duration.</p>
+      <span class="svc-price">From ₹299 / visit</span>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">❄️</div>
+      <div class="svc-name">AC Servicing</div>
+      <p class="svc-desc">Cleaning, gas refill, and repairs by certified technicians. Vital in Andaman's tropical heat. Issue assessed before dispatch.</p>
+      <span class="svc-price">From ₹499 / service</span>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🔧</div>
+      <div class="svc-name">Plumbing</div>
+      <p class="svc-desc">Leaks, blockages, pipe installation. Technician reviews the issue via app photos before arriving with the right tools.</p>
+      <span class="svc-price">From ₹399 / job</span>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">⚡</div>
+      <div class="svc-name">Electrical Work</div>
+      <p class="svc-desc">Wiring, switches, fuses, and installations by licensed electricians. Safety-first approach on every job.</p>
+      <span class="svc-price">From ₹349 / job</span>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">📺</div>
+      <div class="svc-name">TV & Appliance Repair</div>
+      <p class="svc-desc">Smart TVs, washing machines, refrigerators — trained repair staff with spare parts for common brands.</p>
+      <span class="svc-price">From ₹449 / visit</span>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🏡</div>
+      <div class="svc-name">Full Home Care</div>
+      <p class="svc-desc">Monthly maintenance packages covering all services. Perfect for hotels, guesthouses, and busy families in the islands.</p>
+      <span class="svc-price">Custom packages</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-tag">Process</div>
+  <h2 class="section-title">Issue first. Then we send<br>the right person.</h2>
+  <p class="section-desc">We diagnose before dispatching — so every worker arrives prepared, and you never pay for a wasted visit.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Describe the issue</div>
+      <p class="step-desc">Tell us what's wrong in the app — text, photo, or short video. No guessing on your part.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">We triage</div>
+      <p class="step-desc">Our team reviews the issue and identifies the right category and skill level needed.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Worker dispatched</div>
+      <p class="step-desc">A verified, uniformed professional is sent — you see their photo, ID, and rating upfront.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Job done. Rate &amp; pay</div>
+      <p class="step-desc">Pay transparently via app. Rate the worker. Build a trust history for your home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORKERS / TRUST -->
+<section id="workers">
+  <div class="section-tag">Our people</div>
+  <h2 class="section-title">Trained. Verified.<br>Uniformed. Trusted.</h2>
+  <p class="section-desc">Every worker on our platform goes through training, identity verification, and carries a visible uniform and ID — so you always know who's in your home.</p>
+
+  <div class="trust-grid">
+    <div class="trust-card">
+      <div class="trust-icon">🪪</div>
+      <div class="trust-title">Full identity verification</div>
+      <p class="trust-desc">Aadhaar-verified with full address on file. Every worker profile shows photo, name, and background check status.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">👕</div>
+      <div class="trust-title">Uniform &amp; ID badge</div>
+      <p class="trust-desc">All staff wear the CleanEase uniform and carry a printed ID badge on every visit. You can verify the QR code instantly.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">🎓</div>
+      <div class="trust-title">Trained graduates</div>
+      <p class="trust-desc">We hire local Andaman graduates and put them through structured training — creating careers, not just gigs.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">⭐</div>
+      <div class="trust-title">Rating system</div>
+      <p class="trust-desc">Every job gets rated. Top performers earn more. Poor service is addressed immediately. Quality is non-negotiable.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">📍</div>
+      <div class="trust-title">Live tracking</div>
+      <p class="trust-desc">Know exactly when your worker is on the way. Real-time updates from dispatch to arrival to completion.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">🛡️</div>
+      <div class="trust-title">Insured &amp; accountable</div>
+      <p class="trust-desc">Workers are covered under our service guarantee. Any damage or issue is resolved by CleanEase — not left to you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECH PARK -->
+<section id="techpark">
+  <div class="techpark-visual">
+    <div class="tp-bg-circle tp-bg-circle-1"></div>
+    <div class="tp-bg-circle tp-bg-circle-2"></div>
+    <div class="tp-label">🏢 Port Blair, Andaman</div>
+    <div class="tp-heading">The islands'<br><em>first</em> tech park.</div>
+    <div class="tp-stat-row">
+      <div>
+        <div class="tp-stat-num">1st</div>
+        <div class="tp-stat-lbl">Tech hub in Andaman</div>
+      </div>
+      <div>
+        <div class="tp-stat-num">100+</div>
+        <div class="tp-stat-lbl">Jobs for graduates</div>
+      </div>
+      <div>
+        <div class="tp-stat-num">2025</div>
+        <div class="tp-stat-lbl">Target launch year</div>
+      </div>
+    </div>
+  </div>
+  <div class="techpark-text">
+    <div class="section-tag">Bigger vision</div>
+    <h2 class="section-title">More than an app.<br>A movement.</h2>
+    <p class="section-desc">CleanEase is the launchpad for Andaman's first technology and workforce park — a place where local graduates get trained, employed, and grow careers they never had to leave the islands for.</p>
+    <ul class="techpark-features">
+      <li><div class="feat-dot"></div><span>Modern co-working and training facility in Port Blair</span></li>
+      <li><div class="feat-dot"></div><span>Skill development programs for local graduates in tech and services</span></li>
+      <li><div class="feat-dot"></div><span>Good wages, stable employment, and career growth paths</span></li>
+      <li><div class="feat-dot"></div><span>Partnership model to bring mainland tech companies to the islands</span></li>
+      <li><div class="feat-dot"></div><span>Giving back to a community that has long been underserved</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-tag">Growth plan</div>
+  <h2 class="section-title">Small to large.<br>Step by step.</h2>
+  <p class="section-desc">We're not trying to do everything at once. This is a deliberate, island-by-island expansion with strong foundations at every stage.</p>
+
+  <div class="roadmap-track">
+    <div class="roadmap-item active">
+      <div class="roadmap-phase">Phase 1<strong>Launch</strong></div>
+      <div class="roadmap-desc">
+        Start in Port Blair with 10–15 trained staff. Focus on cleaning, AC, and plumbing. Build trust through verified profiles, uniforms, and real reviews. Prove the model works.
+        <div><span class="roadmap-badge">🚀 Starting now</span></div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Phase 2<strong>Grow</strong></div>
+      <div class="roadmap-desc">
+        Expand the service menu to electrical, TV repair, washing machine, and full home care. Grow the workforce to 50+ trained staff. Launch the rating and reviews system fully.
+        <div><span class="roadmap-badge">6 – 12 months</span></div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Phase 3<strong>Islands</strong></div>
+      <div class="roadmap-desc">
+        Expand to Neil Island, Havelock, and Diglipur. Partner with hotels and guesthouses for B2B contracts. Launch monthly home-care packages for island residents and resorts.
+        <div><span class="roadmap-badge">Year 2</span></div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Phase 4<strong>Tech park</strong></div>
+      <div class="roadmap-desc">
+        Open the Port Blair Tech Park — Andaman's first. Bring training infrastructure, create 100+ jobs for local graduates, and invite mainland tech companies to set up satellite offices.
+        <div><span class="roadmap-badge">Year 3</span></div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Phase 5<strong>Scale</strong></div>
+      <div class="roadmap-desc">
+        Franchise the model to other tier-2 and underserved markets across India. CleanEase becomes the template for how to build home services in island and coastal communities.
+        <div><span class="roadmap-badge">Year 4+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Clean<span>Ease</span></div>
+    <div class="footer-tagline">Built for Andaman. Ready for India.</div>
+  </div>
+  <div class="footer-right">
+    Home services · Tech park · Local jobs<br>
+    Port Blair, Andaman & Nicobar Islands<br>
+    <span style="color:rgba(255,255,255,0.3);font-size:12px">© 2025 CleanEase Andaman</span>
+  </div>
+</footer>
+
+</body>
+</html>
